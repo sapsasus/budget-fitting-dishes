@@ -1,37 +1,34 @@
 -- SQLite. Замените учебную таблицу своими CREATE TABLE.
 -- Используйте PRIMARY KEY, REFERENCES, NOT NULL, UNIQUE, CHECK по необходимости.
 
-CREATE TABLE IF NOT EXISTS examples (
-    id    INTEGER PRIMARY KEY,
-    title TEXT NOT NULL
-);
 CREATE TABLE IF NOT EXISTS recipe(
     id INTEGER PRIMARY KEY
     title TEXT NOT NULL
-    about TEXT
-    category INTEGER REFERENCES category(id)
-    author INTEGER REFERENCES accounts(id)
+    description TEXT
+    category_id INTEGER REFERENCES category(id)
+    price INTEGER
+    author_id INTEGER REFERENCES accounts(id)
 );
 
 CREATE TABLE IF NOT EXISTS prices(
     id INTEGER PRIMARY KEY
     reg_id INTEGER NOT NULL REFERENCES region(id)
-    ingredient TEXT NOT NULL REFERENCES ingredients(id)
+    ingredient_id INTEGER NOT NULL REFERENCES ingredients(id)
     price INTEGER NOT NULL
     amount INTEGER NOT NULL
-
 );
 
 CREATE TABLE IF NOT EXISTS ingredients(
     id INTEGER PRIMARY KEY
     title TEXT NOT NULL
-    about TEXT
+    description TEXT
 );
 
 CREATE TABLE IF NOT EXISTS ing_list(
     id INTEGER PRIMARY KEY
     recipe_id INTEGER NOT NULL REFERENCES recipe(id)
     ing_id INTEGER NOT NULL REFERENCES ingredients(id)
+    amount INTEGER NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS region(
@@ -41,12 +38,12 @@ CREATE TABLE IF NOT EXISTS region(
 CREATE TABLE IF NOT EXISTS category(
     id INTEGER PRIMARY KEY
     title TEXT NOT NULL
-    about TEXT
+    description TEXT
 );
 CREATE TABLE IF NOT EXISTS accounts(
     id INTEGER PRIMARY KEY
     full_name TEXT
-    creation_date DATETIME
+    created_at DATETIME
 );
 CREATE TABLE IF NOT EXISTS ratings(
     id INTEGER PRIMARY KEY
