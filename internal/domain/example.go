@@ -1,33 +1,51 @@
 package domain
 
 // Example — учебная модель. Замените/дополните её своими сущностями:
-type Example struct {
-	ID    int64  `json:"id"`
-	Title string `json:"title"`
-}
-type ing_list struct {
+type Ing_list struct {
 	ID        int64 `json:"id"`
 	Recipe_id int64 `json:"recipe_id"`
 	Ing_id    int64 `json:"ing_id"`
+	Amount    int64 `json:"amount"`
 }
-type ingredients struct {
+type Ingredients struct {
 	ID    int64  `json:"id"`
 	Title string `json:"title"`
 	About string `json:"about"`
 }
-type recipe struct {
-	ID       int64  `json:"id"`
-	Title    string `json:"title"`
-	About    string `json:"about"`
-	Category int64  `json:"category"`
-	Author   int64  `json:"author"`
+type Recipe struct {
+	ID          int64  `json:"id"`
+	Title       string `json:"title"`
+	About       string `json:"about"`
+	Category_id int64  `json:"category"`
+	Price       int64  `json:"price"`
+	Author_id   int64  `json:"author"`
 }
-type prices struct {
+type Prices struct {
+	ID            int64  `json:"id"`
+	Reg_id        int64  `json:"reg_id"`
+	Ingredient_id string `json:"ing_id"`
+	Price         int64  `json:"price"`
+	Amount        int64  `json:"amount"`
+}
+type Region struct {
+	ID    int64  `json:"id"`
+	Title string `json:"title"`
+}
+type Category struct {
+	ID    int64  `json:"id"`
+	Title string `json:"title"`
+	Desc  int64  `json:"desc"`
+}
+type Accounts struct {
 	ID         int64  `json:"id"`
-	Reg_id     int64  `json:"reg_id"`
-	Ingredient string `json:"ing"`
-	Price      int64  `json:"price"`
-	Amount     int64  `json:"amount"`
+	Full_name  string `json:"full_name"`
+	Created_at string `json:"created_at"`
+}
+type Ratings struct {
+	ID         int64 `json:"id"`
+	Recipe_id  int64 `json:"recipe_id"`
+	Account_id int64 `json:"account_id"`
+	Rating     int64 `json:"rating"`
 }
 
 // TODO: добавьте структуры для таблиц своей предметной области.
